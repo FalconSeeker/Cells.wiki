@@ -15,12 +15,13 @@ if (!Bukkit.getPluginManager().getPlugin("Cells").isEnabled()) {
     Bukkit.getPluginManager().disablePlugin(this);
 }
 
-this.cellManager = CellPlugin.getPlugin(CellPlugin.cass).getCellManager();
 this.cellsAPI = CellPlugin.getPlugin(CellPlugin.class).getAPI();
+this.cellManager = cellsAPI.getCellManager();
+
 }
 
 public CellsManager getCellManager(){
-    return cellManager;
+    return cellAPI.getCellManager();
 }
 public CellAPI getCellAPI(){
     return cellAPI;
