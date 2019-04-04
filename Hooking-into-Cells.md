@@ -11,7 +11,6 @@ public void onEnable(){
 
 if (!Bukkit.getPluginManager().getPlugin("Cells").isEnabled()) {
     Bukkit.getPluginManager().disablePlugin(this);
-    return;
 }
 
 this.cellsAPI = CellPlugin.getPlugin(CellPlugin.class);
