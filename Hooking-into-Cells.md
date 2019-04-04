@@ -5,7 +5,8 @@ Here you will learn basic usage and how to hook into the CellsAPI class.
 First you are going to want to check if the plugin is enabled in your onEnable()
 
 ```private CellsAPI cellsAPI;
-private CellsManager cellMangaer;
+private CellManager cellMangaer;
+private CellsAPI cellsAPI;
 
 @Override
 public void onEnable(){
@@ -15,7 +16,7 @@ if (!Bukkit.getPluginManager().getPlugin("Cells").isEnabled()) {
 }
 
 this.cellManager = CellPlugin.getPlugin(CellPlugin.cass).getCellManager();
-this.cellsAPI = CellPlugin.getPlugin(CellPlugin.class).getCellAPI();
+this.cellsAPI = CellPlugin.getPlugin(CellPlugin.class).getAPI();
 }
 
 public CellsManager getCellManager(){
