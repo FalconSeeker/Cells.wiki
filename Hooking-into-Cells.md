@@ -19,10 +19,10 @@ this.cellsAPI = CellPlugin.getPlugin(CellPlugin.class).getCellAPI();
 }
 
 public CellsManager getCellManager(){
-return cellManager;
+    return cellManager;
 }
 public CellAPI getCellAPI(){
-return cellAPI;
+    return cellAPI;
 }
 ```
 ## Creating A New Cell
