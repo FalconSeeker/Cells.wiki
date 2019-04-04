@@ -17,3 +17,15 @@ return;
 this.cellsAPI = CellPlugin.getPlugin(CellPlugin.class);
 }
 ```
+## Creating A New Cell
+To create a new cell use this
+```
+private CellPlugin cellPlugin = CellPlugin.getPlugin(CellPlugin.class);
+
+List<Location> locationList = new ArrayList<Location>();
+Cell cell = new Cell("E1", "D", locationList, 1);
+//new Cell(Name of cell, Name of group (For auction), Locations of cell, Price to buy cell);
+
+cellPlugin.getCellManager().addCell(cell);
+
+```
