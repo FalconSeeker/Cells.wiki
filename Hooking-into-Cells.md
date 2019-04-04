@@ -5,6 +5,7 @@ Here you will learn basic usage and how to hook into the CellsAPI class.
 First you are going to want to check if the plugin is enabled in your onEnable()
 
 ```private CellsAPI cellsAPI;
+private CellsManager cellMangaer;
 
 @Override
 public void onEnable(){
@@ -13,26 +14,32 @@ if (!Bukkit.getPluginManager().getPlugin("Cells").isEnabled()) {
     Bukkit.getPluginManager().disablePlugin(this);
 }
 
-this.cellsAPI = CellPlugin.getPlugin(CellPlugin.class);
+this.cellManager = CellPlugin.getPlugin(CellPlugin.cass).getCellManager();
+this.cellsAPI = CellPlugin.getPlugin(CellPlugin.class).getCellAPI();
+}
+
+public CellsManager getCellManager(){
+return cellManager;
+}
+public CellAPI getCellAPI(){
+return cellAPI;
 }
 ```
 ## Creating A New Cell
 To create a new cell use this
 ```
-private CellPlugin cellPlugin = CellPlugin.getPlugin(CellPlugin.class);
 
 List<Location> locationList = new ArrayList<Location>();
 Cell cell = new Cell("E1", "D", locationList, 1);
 //new Cell(Name of cell, Name of group (For auction), Locations of cell, Price to buy cell);
 
-cellPlugin.getCellManager().addCell(cell);
+main.getCellManager().addCell(cell);
 
 ```
 ## Editing Cells
 First off, you are going to need to get the cell you want. You can do this through the CellsManager class
 ```
-private CellPlugin cellPlugin = CellPlugin.getPlugin(CellPlugin.class);
-private CellManager cellManager = cellPlugin.getCellManager();
+private CellManager cellManager = main.getCellManager();
 
 @EventHandler
 public void onJoin(PlayerJoinEvent e) {
