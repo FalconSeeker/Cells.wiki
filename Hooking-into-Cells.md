@@ -37,9 +37,10 @@ private CellManager cellManager = cellPlugin.getCellManager();
 
 @EventHandler
 public void onJoin(PlayerJoinEvent e) {
-if (cellManager.getCell("E1) == null) return;
-Cell cell = cellManager.getCell("E1");
-cell.setOwner(p);
+    if (cellManager.getCell("E1) == null) return;
+    
+    Cell cell = cellManager.getCell("E1");
+    cell.setOwner(p);
 }
 
 ```
