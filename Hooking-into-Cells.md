@@ -29,3 +29,17 @@ Cell cell = new Cell("E1", "D", locationList, 1);
 cellPlugin.getCellManager().addCell(cell);
 
 ```
+## Editing Cells
+First off, you are going to need to get the cell you want. You can do this through the CellsManager class
+```
+private CellPlugin cellPlugin = CellPlugin.getPlugin(CellPlugin.class);
+private CellManager cellManager = cellPlugin.getCellManager();
+
+@EventHandler
+public void onJoin(PlayerJoinEvent e) {
+if (cellManager.getCell("E1) == null) return;
+Cell cell = cellManager.getCell("E1");
+cell.setOwner(p);
+}
+
+```
